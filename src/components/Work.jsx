@@ -12,6 +12,15 @@ const projects = [
     image: "/images/project-freshveg.png"
   },
   {
+    name: "TeddyPups",
+    description: "A responsive boutique website for a teacup puppy showroom in Dubai, featuring sections for available puppies, happy families, how it works, FAQs, showroom visits and contact details, and direct WhatsApp enquiry actions.",
+    tags: [
+      "Next.js", "React", "Tailwind CSS"
+    ],
+    link: "",
+    image: "/images/project-teddypups.jpg"
+  },
+  {
     name: "ChatApp",
     description: "A highly responsive, serverless real-time chat application featuring room-based anonymous messaging. Powered by Firebase Firestore for persistent room history, Zustand for unified state management, and a custom heartbeat-supported session validation system that prevents duplicate usernames while allowing seamless session recovery upon browser reloads.",
     tags: [
@@ -38,8 +47,7 @@ const projects = [
     link: "https://eleganz-full-stack.vercel.app/",
     image: "/images/project-eleganz.png"
   },
-
-
+  
 ];
 
 export default function Work() {
@@ -71,14 +79,23 @@ export default function Work() {
 
                 {/* Image Section */}
                 <div className={`flex items-center justify-center border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900 p-8 max-md:rounded-t-xl md:w-1/2 lg:p-12 ${isOdd ? 'md:order-last md:rounded-r-xl md:border-l' : 'md:rounded-l-xl md:border-r'}`}>
-                  <a href={proj.link} target="_blank" rel="noopener noreferrer" className="block w-full">
+                  {proj.link ? (
+                    <a href={proj.link} target="_blank" rel="noopener noreferrer" className="block w-full">
+                      <img
+                        alt={`${proj.name} preview`}
+                        loading="lazy"
+                        className="rounded-xl shadow-lg transition-transform duration-500 hover:scale-105 w-full object-cover max-h-[300px]"
+                        src={proj.image}
+                      />
+                    </a>
+                  ) : (
                     <img
                       alt={`${proj.name} preview`}
                       loading="lazy"
                       className="rounded-xl shadow-lg transition-transform duration-500 hover:scale-105 w-full object-cover max-h-[300px]"
                       src={proj.image}
                     />
-                  </a>
+                  )}
                 </div>
 
                 {/* Info Content Section */}
@@ -100,14 +117,16 @@ export default function Work() {
                   </div>
 
                   {/* External Link */}
-                  <a
-                    href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="self-start rounded-lg p-1.5 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
-                  >
-                    <ExternalLink size={24} />
-                  </a>
+                  {proj.link && (
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="self-start rounded-lg p-1.5 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+                    >
+                      <ExternalLink size={24} />
+                    </a>
+                  )}
 
                 </div>
 
