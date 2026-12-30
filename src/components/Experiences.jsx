@@ -1,16 +1,26 @@
 import React from "react";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Building2, MapPin, ExternalLink } from "lucide-react";
 
 const experiences = [
-  {
-    role: "Web Design Intern - IT Universe Techsol Pvt. Ltd.",
-    bullets: [
-      "Assisted in developing responsive web pages using HTML, CSS, and JavaScript",
-      "Worked on UI enhancements and Website maintenance tasks.",
-      "Collaborated with developers and designers to implement project requirements",
-    ],
-    duration: "Aug 2022 - Nov 2022",
-  },
+
+{
+  role: "Full Stack Development Intern",
+  company: "Evol Technobits Digital Pvt. Ltd.",
+  location: "Vadodara, Gujarat",
+  product: "Office Manager – TrueValue Platform",
+  website: "https://truevalueplatform.com",
+  bullets: [
+    "Contributed to Office Manager, a multi-tenant SaaS product for workplace and business operations management.",
+    "Developed modules for service requests, job management, approvals, asset and inventory management, and expense tracking.",
+    "Worked on workflow automation, role-based access control (RBAC), notifications, and multi-site operations.",
+    "Enhanced frontend interfaces, backend business logic, REST API integrations, and operational dashboards.",
+    "Improved software license management, cost tracking, and partial payment workflows.",
+    "Performed end-to-end testing, debugging, permission validation, and UI/UX optimization."
+  ],
+  duration: "[2026] - Present"
+},
+
+  
   {
     role: "MERN Stack Developer Trainee",
     bullets: [
@@ -21,7 +31,16 @@ const experiences = [
       "Designed reusable, component-based user interfaces adhering to modern frontend best practices.",
       "Managed project repositories, full-stack deployments, and version control using Git and GitHub."
     ],
-    duration: "2026 - Present"
+    duration: "Jan 2026 - Oct 2026"
+  },
+  {
+    role: "Web Design Intern - IT Universe Techsol Pvt. Ltd.",
+    bullets: [
+      "Assisted in developing responsive web pages using HTML, CSS, and JavaScript",
+      "Worked on UI enhancements and Website maintenance tasks.",
+      "Collaborated with developers and designers to implement project requirements",
+    ],
+    duration: "Aug 2022 - Nov 2022",
   },
   
 ];
@@ -67,9 +86,50 @@ export default function Experiences() {
 
               {/* Middle Column: Details */}
               <div className="flex flex-col gap-4 max-md:order-3 md:w-2/4">
-                <p className="text-lg md:text-xl font-semibold text-gray-900 dark:text-gray-50 hidden md:block transition-colors">
-                  {exp.role}
-                </p>
+                <div className="flex flex-col gap-2">
+                  <p className="text-lg md:text-xl font-semibold text-gray-900 dark:text-gray-50 hidden md:block transition-colors">
+                    {exp.role}
+                  </p>
+                  {(exp.company || exp.location) && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600 dark:text-gray-400">
+                      {exp.company && (
+                        <span className="inline-flex items-center gap-1.5 font-medium text-gray-800 dark:text-gray-200">
+                          <Building2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                          {exp.company}
+                        </span>
+                      )}
+                      {exp.location && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-4 w-4 shrink-0 text-emerald-500" />
+                          {exp.location}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {(exp.product || exp.website) && (
+                    <div className="flex flex-col gap-1 text-sm">
+                      {exp.product && (
+                        <p className="text-gray-600 dark:text-gray-400">
+                          Product:{" "}
+                          <span className="font-medium text-gray-900 dark:text-gray-100">
+                            {exp.product}
+                          </span>
+                        </p>
+                      )}
+                      {exp.website && (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-fit items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
+                        >
+                          <span>{exp.website}</span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
                 <ul className="flex list-disc pl-5 flex-col gap-2 text-gray-600 dark:text-gray-300 text-normal text-base leading-relaxed">
                   {exp.bullets.map((bullet, idx) => (
                     <li key={idx}>{bullet}</li>
