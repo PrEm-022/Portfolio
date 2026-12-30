@@ -1,5 +1,6 @@
 import React from "react";
 import { ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
@@ -13,11 +14,12 @@ const projects = [
   },
   {
     name: "TeddyPups",
-    description: "A responsive boutique website for a teacup puppy showroom in Dubai, featuring sections for available puppies, happy families, how it works, FAQs, showroom visits and contact details, and direct WhatsApp enquiry actions.",
+    description: "A responsive boutique website for a teacup and miniature puppy showroom in Dubai, featuring a filterable puppy catalog, statically generated profile pages with photo and video galleries, a happy families wall with lightbox, searchable FAQs, smooth Lenis scrolling, animated route transitions, and pre-filled WhatsApp enquiries.",
     tags: [
-      "Next.js", "React", "Tailwind CSS"
+      "Next.js", "React", "Tailwind CSS", "Lenis"
     ],
-    link: "",
+    link: "https://teddypupss.netlify.app/",
+    github: "https://github.com/PrEm-022/TeddyPups",
     image: "/images/project-teddypups.jpg"
   },
   {
@@ -116,16 +118,34 @@ export default function Work() {
                     ))}
                   </div>
 
-                  {/* External Link */}
-                  {proj.link && (
-                    <a
-                      href={proj.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="self-start rounded-lg p-1.5 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
-                    >
-                      <ExternalLink size={24} />
-                    </a>
+                  {/* External Links */}
+                  {(proj.link || proj.github) && (
+                    <div className="flex items-center gap-2">
+                      {proj.link && (
+                        <a
+                          href={proj.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${proj.name} live site`}
+                          title="Live Site"
+                          className="rounded-lg p-1.5 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+                        >
+                          <ExternalLink size={24} />
+                        </a>
+                      )}
+                      {proj.github && (
+                        <a
+                          href={proj.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${proj.name} on GitHub`}
+                          title="GitHub Repository"
+                          className="rounded-lg p-1.5 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+                        >
+                          <FaGithub size={24} />
+                        </a>
+                      )}
+                    </div>
                   )}
 
                 </div>
