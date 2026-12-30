@@ -75,9 +75,13 @@ export default function Layout() {
                 {darkMode ? <Sun size={24} /> : <Moon size={24} />}
               </button>
 
-              <button className="inline-flex items-center justify-center rounded-xl bg-gray-900 px-4 py-1.5 font-medium text-gray-50 transition-colors duration-200 hover:bg-gray-700 active:bg-gray-800 dark:bg-gray-50 dark:text-gray-950 dark:hover:bg-gray-200 cursor-pointer">
+              <a
+                href="/Prem_Gehlot_Resume.pdf"
+                download="Prem_Gehlot_Resume.pdf"
+                className="inline-flex items-center justify-center rounded-xl bg-gray-900 px-4 py-1.5 font-medium text-gray-50 transition-colors duration-200 hover:bg-gray-700 active:bg-gray-800 dark:bg-gray-50 dark:text-gray-950 dark:hover:bg-gray-200 cursor-pointer"
+              >
                 Download CV
-              </button>
+              </a>
             </div>
           </div>
 
@@ -170,9 +174,14 @@ export default function Layout() {
                 </button>
               </div>
 
-              <button className="w-full inline-flex items-center justify-center rounded-xl bg-gray-900 dark:bg-gray-50 px-4 py-2 font-medium text-gray-50 dark:text-gray-950 hover:bg-gray-700 active:bg-gray-800 dark:hover:bg-gray-200 transition-colors cursor-pointer">
+              <a
+                href="/Prem_Gehlot_Resume.pdf"
+                download="Prem_Gehlot_Resume.pdf"
+                onClick={handleLinkClick}
+                className="w-full inline-flex items-center justify-center rounded-xl bg-gray-900 dark:bg-gray-50 px-4 py-2 font-medium text-gray-50 dark:text-gray-950 hover:bg-gray-700 active:bg-gray-800 dark:hover:bg-gray-200 transition-colors cursor-pointer"
+              >
                 Download CV
-              </button>
+              </a>
             </div>
           </div>
         </div>
